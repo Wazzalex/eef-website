@@ -1,0 +1,37 @@
+.strip {
+  background: #fbe3d9;
+  border-bottom: 1px solid #f2c9bd;
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  padding-block: var(--space-sm);
+}
+
+.text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+  font-size: 1rem;
+}
+
+.label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-coral);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.link {
+  font-weight: 700;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}

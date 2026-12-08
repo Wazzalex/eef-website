@@ -175,11 +175,19 @@ export const lastYear: { label: string; eventsProfit: number; fundings: Funding[
  *  result        : ce que l'événement a rapporté cette année, en euros
  *                  (approx: true = affiché « près de … »)
  *  resultNote    : petite phrase de remerciement sous le résultat
+ *  org           : qui organise : "eef" (par défaut), "cantine" (association
+ *                  cantine) ou "both" (les deux) ; affiché en étiquette et
+ *                  utilisé par les filtres de l'agenda
  * ------------------------------------------------------------ */
 export type EventKind = "event" | "meeting" | "gift";
 
+/** Association qui organise : École en Fête, association cantine, ou les deux. */
+export type EventOrg = "eef" | "cantine" | "both";
+
 export interface SeasonEvent {
   id: string;
+  /** Qui organise (par défaut : l'EEF). */
+  org?: EventOrg;
   month: string;
   date?: string;
   dateConfirmed?: boolean;
@@ -224,11 +232,47 @@ export const seasons: Season[] = [
         kind: "meeting",
         help: "venir, donner son avis, proposer une idée",
       },
+      {
+        id: "ag-cantine",
+        org: "cantine",
+        month: "Septembre",
+        date: "Samedi 19 septembre 2026",
+        dateConfirmed: true,
+        title: "Assemblée générale de la cantine",
+        description:
+          "Bilan de l'année, prix du repas, élection du bureau et du conseil d'administration de l'association cantine.",
+        kind: "meeting",
+        done: true,
+      },
     ],
   },
   {
     name: "Automne",
     events: [
+      {
+        id: "semaine-gout",
+        org: "cantine",
+        month: "Octobre",
+        date: "Du 5 au 9 octobre 2026",
+        dateConfirmed: true,
+        title: "Semaine du goût",
+        description:
+          "Un menu différent chaque jour pour faire découvrir aux enfants des saveurs et des ingrédients qu'ils connaissent peu. Cette année : le tour du monde des saveurs.",
+        kind: "gift",
+        done: true,
+      },
+      {
+        id: "halloween",
+        org: "cantine",
+        month: "Octobre",
+        date: "Vendredi 16 octobre 2026",
+        dateConfirmed: true,
+        title: "Repas d'Halloween",
+        description:
+          "Cantine décorée, repas festif et exposition à l'école des citrouilles préparées à la maison par les enfants.",
+        kind: "gift",
+        done: true,
+      },
       {
         id: "potee",
         month: "Novembre",
@@ -266,7 +310,20 @@ export const seasons: Season[] = [
         signupNote: "Choisissez un créneau et écrivez votre nom dans la feuille : on vous recontacte quelques jours avant. Tout se passe dehors : bonnet et gants !",
       },
       {
+        id: "repas-noel",
+        org: "cantine",
+        month: "Décembre",
+        date: "Vendredi 18 décembre 2026",
+        dateConfirmed: false,
+        title: "Repas de Noël",
+        description:
+          "Cantine décorée, menu de fête, visite du Père Noël et un sachet de papillotes et de clémentines pour chaque enfant.",
+        kind: "event",
+        help: "décorer la cantine, préparer les sachets de papillotes",
+      },
+      {
         id: "spectacle-noel",
+        org: "both",
         month: "Décembre",
         title: "Spectacle de Noël",
         description:
@@ -284,6 +341,18 @@ export const seasons: Season[] = [
         help: "préparer et distribuer les commandes",
         leadWanted: true,
         raised: null,
+      },
+      {
+        id: "chandeleur",
+        org: "cantine",
+        month: "Février",
+        date: "Février 2027",
+        dateConfirmed: false,
+        title: "Chandeleur",
+        description:
+          "Les maternelles préparent la pâte à crêpes avec des parents, et tout le monde se régale au dessert : environ 400 petites crêpes faites sur place, 120 grandes la veille, avec des produits bio.",
+        kind: "event",
+        help: "faire la pâte avec les maternelles, cuire des crêpes à la maison la veille",
       },
       {
         id: "soiree-festive",
@@ -379,6 +448,52 @@ export const seasons: Season[] = [
         leads: ["Alexandre V."],
         raised: null,
       },
+      {
+        id: "barbecue",
+        org: "cantine",
+        month: "Juin",
+        date: "Juin 2027",
+        dateConfirmed: false,
+        title: "Barbecue de fin d'année",
+        description:
+          "Tables dehors sous les tonnelles, hot-dogs, déguisements et musique pour fêter la fin de l'année à la cantine.",
+        kind: "event",
+        help: "installer les tables et les tonnelles, préparer les sachets de bonbons",
+      },
+    ],
+  },
+  {
+    name: "Toute l'année",
+    events: [
+      {
+        id: "chocolats",
+        org: "cantine",
+        month: "Noël et Pâques",
+        title: "Chocolats de Noël et de Pâques",
+        description:
+          "Une commande en ligne de chocolats pour les fêtes : environ un quart du montant revient à l'association cantine.",
+        kind: "event",
+        help: "faire connaître la commande autour de vous",
+      },
+      {
+        id: "pointage",
+        org: "cantine",
+        month: "Chaque midi",
+        title: "Pointage des repas",
+        description: "Il manque encore une ou deux personnes pour pointer les présences des enfants à la cantine.",
+        kind: "event",
+        help: "pointer les repas, sur un logiciel déjà installé",
+      },
+      {
+        id: "ca-cantine",
+        org: "cantine",
+        month: "Tous les deux mois",
+        title: "Conseil d'administration de la cantine",
+        description:
+          "Une réunion à la cantine tous les deux mois, sans obligation de participer aux événements : on y vote les grandes décisions, comme le prix du repas.",
+        kind: "meeting",
+        help: "venir quand vous pouvez, voter",
+      },
     ],
   },
 ];
@@ -459,7 +574,11 @@ export const timelineSection = {
   kicker: "L'année en événements",
   title: "Où et quand donner un coup de main",
   intro:
-    "Une dizaine de rendez-vous par an, portés par les parents. Chacun finance une partie des projets des enfants : choisissez celui qui vous plaît et dites-le-nous.",
+    "Les rendez-vous de l'EEF et de l'association cantine, portés par les parents. L'étiquette dit qui organise : choisissez celui qui vous plaît et dites-le-nous.",
+  /** Filtres de l'agenda et étiquettes « qui organise ». */
+  filterLabel: "Afficher",
+  filterAll: "Tout",
+  orgLabels: { eef: "École en Fête", cantine: "Cantine" },
   cta: "Je veux aider",
   /** Bouton des événements qui ont une feuille d'inscription (`signupUrl`). */
   signupCta: "Je m'inscris",

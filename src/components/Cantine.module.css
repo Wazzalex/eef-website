@@ -1,0 +1,333 @@
+/* Page « La cantine » : l'invitée du site, en corail (aplats et grands titres seulement). */
+
+.hero {
+  background: linear-gradient(180deg, #fbe3d9 0%, var(--color-background-base) 100%);
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-2xl);
+}
+
+.heroGrid {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: var(--space-2xl);
+  }
+}
+
+.kicker {
+  color: #8a3014;
+}
+
+.kickerSun {
+  color: var(--color-accent-sun);
+}
+
+.title {
+  font-size: clamp(2rem, 2vw + 1.4rem, 3.25rem);
+  margin-bottom: var(--space-md);
+}
+
+.heroText {
+  font-size: 1.125rem;
+  line-height: 1.55;
+  max-width: 60ch;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.btnCoral {
+  background: var(--color-accent-coral);
+  color: var(--color-text-primary);
+}
+
+.btnCoral:hover {
+  background: #d4552f;
+}
+
+.btnCoral:focus-visible,
+.btnGhostCoral:focus-visible {
+  outline-color: var(--color-accent-coral);
+}
+
+.btnGhostCoral {
+  background: transparent;
+  color: var(--color-text-primary);
+  border-color: var(--color-accent-coral);
+}
+
+.btnGhostCoral:hover {
+  background: rgba(226, 100, 63, 0.1);
+}
+
+/* carte « Aujourd'hui à la cantine » */
+.todayCard {
+  background: var(--color-background-surface);
+  border: 1px solid var(--color-border-default);
+  border-top: 6px solid var(--color-accent-coral);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.todayEmpty {
+  min-height: 220px;
+}
+
+.todayKicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a3014;
+}
+
+.todayDate {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--color-action-primary);
+}
+
+.todayCourses {
+  margin: 0;
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.todayCourses dt {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.todayCourses dd {
+  margin: 0;
+}
+
+/* les deux associations */
+.assocs {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-2xl);
+}
+
+@media (min-width: 720px) {
+  .assocs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+}
+
+.assoc {
+  background: var(--color-background-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+}
+
+.assoc p {
+  color: var(--color-text-muted);
+}
+
+.assocCantine {
+  border: 2px solid var(--color-accent-coral);
+}
+
+.assocTag {
+  justify-self: start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-background-soft);
+  color: var(--color-action-primary);
+}
+
+.assocTagCantine {
+  background: #fbe3d9;
+  color: #8a3014;
+}
+
+.assocTitle {
+  font-size: 1.25rem;
+}
+
+
+/* engagements */
+.soft {
+  background: var(--color-background-surface);
+}
+
+.commitGrid {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+@media (min-width: 720px) {
+  .commitGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+}
+
+@media (min-width: 1000px) {
+  .commitGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.commit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.commit p {
+  color: var(--color-text-muted);
+}
+
+.icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background: #fbe3d9;
+  display: grid;
+  place-items: center;
+}
+
+.icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: #8a3014;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* tarifs */
+.prices {
+  background: #fbe3d9;
+  padding-block: var(--space-2xl);
+}
+
+.pricesGrid {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .pricesGrid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-2xl);
+  }
+}
+
+.pricesGrid h2 {
+  margin-bottom: var(--space-sm);
+}
+
+.pricesText {
+  max-width: 52ch;
+  margin-bottom: var(--space-md);
+}
+
+.priceList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.price {
+  background: var(--color-background-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  display: grid;
+  min-width: 150px;
+}
+
+.priceValue {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.priceLabel {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* conseil d'administration */
+.board {
+  background: var(--color-text-primary);
+  color: var(--color-text-inverse);
+  padding-block: var(--space-2xl);
+}
+
+.boardHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+}
+
+.boardHead h2 {
+  margin-bottom: var(--space-sm);
+}
+
+.boardText {
+  max-width: 62ch;
+  opacity: 0.92;
+}
+
+.bureauTitle {
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-sm);
+  font-size: 1.125rem;
+  color: var(--color-accent-sun);
+}
+
+.bureau {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-sm) var(--space-md);
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.bureau li {
+  display: grid;
+}
+
+.bureauName {
+  font-weight: 700;
+}
+
+.bureauRole {
+  font-size: 0.875rem;
+  opacity: 0.8;
+}

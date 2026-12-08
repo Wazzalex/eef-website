@@ -28,9 +28,24 @@ Les modifications les plus courantes :
 | Afficher ou masquer le bandeau d'annonce en haut   | `announcement` (`enabled: true` / `false`, texte, bouton, lien)  |
 | Mettre un événement en avant avec une inscription | `featured: true` et `signupUrl` sur l'événement dans `seasons`     |
 | Clore un événement passé et afficher son résultat | `done: true`, `result` (montant) et `resultNote` (merci) sur l'événement |
+| Indiquer qu'un événement est organisé par la cantine | `org: "cantine"` (ou `"both"` pour les deux associations) sur l'événement |
+| Mettre en ligne les menus de la cantine           | `menus` dans [`src/content/cantine.ts`](src/content/cantine.ts) (un jour par ligne) et `holidays` |
+| Changer les tarifs ou le bureau de la cantine     | `prices` et `cantineBoard` dans `src/content/cantine.ts`   |
 
 Le logo maître est dans `public/logo.svg` (exporté depuis le fichier Figma) ; ses déclinaisons
 blanche et bleue sont générées automatiquement avant chaque build (`scripts/logo-variants.mjs`).
+
+## La page de la cantine
+
+L'association cantine est l'invitée du site : une page **/cantine/** (menu de la semaine, engagements,
+tarifs, conseil d'administration), un bandeau « Ce midi à la cantine » sur l'accueil et ses rendez-vous
+dans l'agenda commun, avec une étiquette *École en Fête* ou *Cantine* et des filtres.
+Son contenu est dans [`src/content/cantine.ts`](src/content/cantine.ts).
+
+Le site étant statique, la semaine affichée est calculée **dans le navigateur du visiteur** : la semaine
+en cours, la suivante le week-end, celle de la reprise pendant les vacances. Il suffit donc d'ajouter
+les menus de chaque période. Pour vérifier l'affichage à une autre date, ajouter `?date=2026-12-14`
+à l'adresse de la page.
 
 ## Formulaire de contact
 

@@ -2,14 +2,19 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { CONTACT_EMAIL, contactSection, seasons } from "@/content/site";
+import { CANTINE_EMAIL } from "@/content/cantine";
 import { fr } from "@/lib/format";
 import styles from "./ContactForm.module.css";
 
-/** Liste des événements proposés dans le menu déroulant (hors moments offerts et événements passés). */
-const eventOptions = seasons
-  .flatMap((s) => s.events)
-  .filter((e) => e.kind !== "gift" && !e.done)
-  .map((e) => e.title);
+/** Événements proposés dans le menu déroulant (hors moments offerts et événements passés). */
+const events = seasons.flatMap((s) => s.events).filter((e) => e.kind !== "gift" && !e.done);
+const eventOptions = events.map((e) => e.title);
+
+/** Les messages sur un événement de la cantine vont à la cantine (si son adresse est renseignée). */
+function recipientFor(title: string): { to: string; cantine: boolean } {
+  const cantine = events.find((e) => e.title === title)?.org === "cantine";
+  return { to: cantine && CANTINE_EMAIL ? CANTINE_EMAIL : CONTACT_EMAIL, cantine };
+}
 
 /**
  * Formulaire de contact d'un site statique : il ouvre l'application e-mail
@@ -42,7 +47,8 @@ export default function ContactForm() {
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const who = `${firstName} ${lastName}`.trim();
-    const subject = event ? `Je veux aider — ${event}` : "Je veux aider — École en Fête";
+    const { to, cantine } = recipientFor(event);
+    const subject = event ? `Je veux aider — ${cantine ? "Cantine — " : ""}${event}` : "Je veux aider — École en Fête";
     const lines = [
       `Bonjour,`,
       ``,
@@ -55,7 +61,7 @@ export default function ContactForm() {
       who || "Un parent de l'école",
     ].filter((l, i, arr) => !(l === "" && arr[i - 1] === ""));
 
-    const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    const href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
     setMailto(href);
     window.location.href = href;
   }
@@ -106,7 +112,7 @@ export default function ContactForm() {
           <option value="">{contactSection.eventAny}</option>
           {eventOptions.map((title) => (
             <option key={title} value={title}>
-              {title}
+              {recipientFor(title).cantine && !/cantine/i.test(title) ? `${title} (cantine)` : title}
             </option>
           ))}
         </select>
