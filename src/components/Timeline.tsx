@@ -1,4 +1,7 @@
-import { seasons, timelineSection } from "@/content/site";
+"use client";
+
+import { useState } from "react";
+import { seasons, timelineSection, type EventOrg } from "@/content/site";
 import { formatEuro, fr, joinNames } from "@/lib/format";
 import styles from "./Timeline.module.css";
 
@@ -31,7 +34,41 @@ const kindLabel = {
   gift: "Offert aux enfants",
 } as const;
 
+/** "Toute l'année" → "toute-l-annee" (identifiant HTML). */
+function slug(s: string) {
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+}
+
+type Filter = "all" | "eef" | "cantine";
+
+const filters: { id: Filter; label: string }[] = [
+  { id: "all", label: timelineSection.filterAll },
+  { id: "eef", label: timelineSection.orgLabels.eef },
+  { id: "cantine", label: timelineSection.orgLabels.cantine },
+];
+
+function matches(org: EventOrg | undefined, filter: Filter) {
+  const o = org ?? "eef";
+  return filter === "all" || o === "both" || o === filter;
+}
+
+/** Étiquette(s) « qui organise » : École en Fête, Cantine, ou les deux. */
+function OrgTags({ org }: { org?: EventOrg }) {
+  const o = org ?? "eef";
+  return (
+    <>
+      {o !== "cantine" ? <span className={`${styles.org} ${styles.orgEef}`}>{timelineSection.orgLabels.eef}</span> : null}
+      {o !== "eef" ? <span className={`${styles.org} ${styles.orgCantine}`}>{timelineSection.orgLabels.cantine}</span> : null}
+    </>
+  );
+}
+
 export default function Timeline() {
+  const [filter, setFilter] = useState<Filter>("all");
+  const visibleSeasons = seasons
+    .map((s) => ({ ...s, events: s.events.filter((e) => matches(e.org, filter)) }))
+    .filter((s) => s.events.length > 0);
+
   return (
     <section id="agenda" className="section">
       <div className="container">
@@ -41,10 +78,25 @@ export default function Timeline() {
           <p className="lead">{fr(timelineSection.intro)}</p>
         </div>
 
+        <div className={styles.filters} role="group" aria-label={timelineSection.filterLabel}>
+          <span className={styles.filtersLabel}>{timelineSection.filterLabel}</span>
+          {filters.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              className={`${styles.filter} ${filter === f.id ? styles.filterOn : ""} ${f.id === "cantine" ? styles.filterCantine : ""}`}
+              aria-pressed={filter === f.id}
+              onClick={() => setFilter(f.id)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+
         <div className={styles.timeline}>
-          {seasons.map((season) => (
-            <section key={season.name} className={styles.season} aria-labelledby={`saison-${season.name}`}>
-              <h3 id={`saison-${season.name}`} className={styles.seasonTitle}>
+          {visibleSeasons.map((season) => (
+            <section key={season.name} className={styles.season} aria-labelledby={`saison-${slug(season.name)}`}>
+              <h3 id={`saison-${slug(season.name)}`} className={styles.seasonTitle}>
                 {season.name}
               </h3>
               <ol className={styles.list}>
@@ -54,12 +106,13 @@ export default function Timeline() {
                   return (
                     <li
                       key={ev.id}
-                      className={`${styles.item} ${styles[ev.kind]} ${ev.featured ? styles.featured : ""} ${ev.done ? styles.done : ""}`}
+                      className={`${styles.item} ${styles[ev.kind]} ${ev.org === "cantine" ? styles.cantine : ""} ${ev.featured ? styles.featured : ""} ${ev.done ? styles.done : ""}`}
                     >
                       <span className={styles.dot} aria-hidden="true" />
                       <article className={styles.card}>
                         <div className={styles.meta}>
                           <span className={styles.month}>{showDate}</span>
+                          <OrgTags org={ev.org} />
                           {toConfirm ? <span className={styles.toConfirm}>{timelineSection.toConfirm}</span> : null}
                           {ev.done ? (
                             <span className={styles.doneBadge}>{fr(timelineSection.doneBadge)}</span>

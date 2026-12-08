@@ -1,0 +1,206 @@
+.placeholder {
+  min-height: 320px;
+}
+
+.wrap {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-sm);
+}
+
+.title {
+  margin-bottom: var(--space-xs);
+}
+
+.range {
+  color: var(--color-text-muted);
+  font-size: 1.0625rem;
+}
+
+.notice {
+  font-size: 1.0625rem;
+  color: var(--color-text-muted);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.arrow,
+.back {
+  min-height: 44px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-action-primary);
+  background: transparent;
+  color: var(--color-action-primary);
+  font-family: var(--font-body);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.arrow {
+  width: 44px;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.back {
+  padding: 0 16px;
+  font-size: 0.9375rem;
+}
+
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.arrow:focus-visible,
+.back:focus-visible {
+  outline: 3px solid var(--color-action-primary);
+  outline-offset: 2px;
+}
+
+.days {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+@media (min-width: 640px) {
+  .days {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .days {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.day {
+  background: var(--color-background-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+}
+
+.today {
+  background: #fff6d9;
+  border: 2px solid var(--color-accent-sun);
+}
+
+.dayHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.dayName {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--color-action-primary);
+}
+
+.todayBadge,
+.veggie {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.todayBadge {
+  background: var(--color-accent-sun);
+  color: var(--color-text-primary);
+}
+
+.veggie {
+  background: #dcefd9;
+  color: #24502a;
+}
+
+.courses {
+  margin: 0;
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.courses dt {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.courses dd {
+  margin: 0;
+  line-height: 1.35;
+}
+
+.main {
+  font-weight: 700;
+}
+
+.star {
+  color: var(--color-accent-coral);
+  font-weight: 700;
+}
+
+.note {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.footnote {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.intro {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  margin-top: var(--space-2xs);
+}
+
+/* pastille de couleur devant chaque plat */
+.starter::before,
+.mainCourse::before,
+.dessert::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+.starter::before {
+  background: #4f8a3c;
+}
+
+.mainCourse::before {
+  background: var(--color-accent-coral);
+}
+
+.dessert::before {
+  background: var(--color-accent-sun);
+}

@@ -288,3 +288,77 @@
   color: var(--color-action-primary);
   font-size: 1.25rem;
 }
+
+/* --- qui organise : étiquettes EEF / Cantine et filtres de l'agenda --- */
+.org {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.orgEef {
+  background: var(--color-background-soft);
+  color: var(--color-action-primary);
+}
+
+.orgCantine {
+  background: #fbe3d9;
+  color: #8a3014;
+}
+
+.cantine .dot {
+  border-color: var(--color-accent-coral);
+}
+
+.cantine.done .dot {
+  background: var(--color-accent-coral);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: calc(-1 * var(--space-md));
+  margin-bottom: var(--space-xl);
+}
+
+.filtersLabel {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  margin-right: var(--space-2xs);
+}
+
+.filter {
+  min-height: 40px;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-action-primary);
+  background: transparent;
+  color: var(--color-action-primary);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.filterOn {
+  background: var(--color-action-primary);
+  color: var(--color-text-inverse);
+}
+
+.filterCantine {
+  border-color: var(--color-accent-coral);
+  color: var(--color-text-primary);
+}
+
+.filterCantine.filterOn {
+  background: var(--color-accent-coral);
+  color: var(--color-text-primary);
+}
+
+.filter:focus-visible {
+  outline: 3px solid var(--color-action-primary);
+  outline-offset: 2px;
+}
