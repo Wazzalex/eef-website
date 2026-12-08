@@ -97,6 +97,8 @@ export const menus: MenuDay[] = [
 export const cantineHero = {
   kicker: "La cantine · une page de l'association cantine des Adrets",
   title: "À la cantine, des repas faits maison et gérés par des parents.",
+  /** Passage du titre surligné « au marqueur » (recopié à l'identique). */
+  highlight: "faits maison",
   text: "L'association cantine choisit les menus avec le cuisinier, les fournisseurs et le prix du repas. L'an dernier, 17 465 repas ont été cuisinés sur place pour les enfants de l'école.",
   primaryCta: "Le menu de la semaine",
   secondaryCta: "Tarifs et inscriptions",

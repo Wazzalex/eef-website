@@ -34,10 +34,15 @@
   margin: 0;
   padding: 0;
   display: flex;
+  align-items: center;
   gap: var(--space-md);
 }
 
+/* tous les liens en inline-flex : même ligne de base, avec ou sans pastille */
 .nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--color-text-primary);
   text-decoration: none;
   font-weight: 700;
@@ -50,12 +55,6 @@
 .nav a:focus-visible {
   border-bottom-color: var(--color-action-primary);
   outline: none;
-}
-
-.cantineLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
 }
 
 .cantineDot {
@@ -129,7 +128,7 @@
   }
 
   .nav a {
-    display: block;
+    display: flex;
     padding: 14px 0;
     border-bottom: 1px solid var(--color-background-soft);
     font-size: 1.0625rem;

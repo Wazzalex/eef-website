@@ -71,7 +71,7 @@
 
 /* carte « Aujourd'hui à la cantine » */
 .todayCard {
-  background: var(--color-background-surface);
+  background: #fffdf8;
   border: 1px solid var(--color-border-default);
   border-top: 6px solid var(--color-accent-coral);
   border-radius: var(--radius-md);
@@ -330,4 +330,58 @@
 .bureauRole {
   font-size: 0.875rem;
   opacity: 0.8;
+}
+
+/* --- touches « cuisine » : illustration, nappe vichy, assiettes --- */
+.heroSide {
+  display: grid;
+  justify-items: center;
+}
+
+.assiette {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin-bottom: -36px;
+}
+
+.heroSide .todayCard {
+  position: relative;
+  width: 100%;
+}
+
+.vichy {
+  height: 18px;
+  background-color: var(--color-background-base);
+  background-image:
+    linear-gradient(90deg, rgba(226, 100, 63, 0.28) 50%, transparent 50%),
+    linear-gradient(rgba(226, 100, 63, 0.28) 50%, transparent 50%);
+  background-size: 18px 18px;
+}
+
+.mark {
+  background: linear-gradient(180deg, transparent 12%, var(--color-accent-sun) 12%, var(--color-accent-sun) 88%, transparent 88%);
+  color: inherit;
+  padding: 0 0.15em;
+  margin: 0 -0.05em;
+  border-radius: 6px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.prices .price {
+  width: 156px;
+  height: 156px;
+  min-width: 0;
+  padding: 0;
+  border-radius: 50%;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  box-shadow: inset 0 0 0 9px #ffffff, inset 0 0 0 11px #f2c9bd, var(--shadow-soft);
+}
+
+.prices .priceLabel {
+  max-width: 11ch;
+  line-height: 1.25;
 }

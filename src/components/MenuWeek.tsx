@@ -96,17 +96,17 @@ export default function MenuWeek() {
               <dl className={styles.courses}>
                 {d.starter ? (
                   <div>
-                    <dt>Entrée</dt>
+                    <dt className={styles.starter}>Entrée</dt>
                     <dd>{fr(d.starter)}</dd>
                   </div>
                 ) : null}
                 <div>
-                  <dt>Plat</dt>
+                  <dt className={styles.mainCourse}>Plat</dt>
                   <dd className={styles.main}>{fr(d.main)}</dd>
                 </div>
                 {d.dessert ? (
                   <div>
-                    <dt>Dessert</dt>
+                    <dt className={styles.dessert}>Dessert</dt>
                     <dd>
                       {fr(d.dessert)}
                       {d.local ? <span className={styles.star} aria-hidden="true"> *</span> : null}

@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MenuWeek from "@/components/MenuWeek";
 import TodayCard from "@/components/TodayCard";
+import Assiette from "@/components/illustrations/Assiette";
 import styles from "@/components/Cantine.module.css";
 import { cantineBoard, cantineHero, commitments, menuSection, prices, twoAssociations } from "@/content/cantine";
 import { fr } from "@/lib/format";
@@ -22,31 +23,39 @@ export const metadata: Metadata = {
   },
 };
 
+/** Icônes des engagements, dans l'univers de la cuisine. */
 const icons: Record<string, React.ReactNode> = {
+  /* marmite */
   maison: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M3 11 12 4l9 7" />
-      <path d="M5 10v10h14V10" />
-      <path d="M10 20v-6h4v6" />
+      <path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z" />
+      <path d="M2 10h20" />
+      <path d="M9 7c0-1 1-1 1-2M14 7c0-1 1-1 1-2" />
     </svg>
   ),
+  /* carotte */
   local: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 21c0-8 5-14 14-16-1 9-6 14-14 16Z" />
-      <path d="M5 21 13 13" />
+      <path d="M15 9 4 20c-.5.5 0 1 .5.5L20 9c1-2-3-6-5-5Z" />
+      <path d="M15 5c0-2 1-3 2-3M19 9c2 0 3-1 3-2M17 7l3-3" />
+      <path d="M9 14l1.5 1.5M12 11l1.5 1.5" />
     </svg>
   ),
+  /* cosse de petits pois */
   vege: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 21c-4-2-7-6-7-10a7 7 0 0 1 14 0c0 4-3 8-7 10Z" />
-      <path d="M12 21V9" />
-      <path d="M12 13l-3-2M12 11l3-2" />
+      <path d="M3 17C7 9 13 5 21 4c-1 8-5 14-13 17-3 1-6-1-5-4Z" />
+      <circle cx="9" cy="15" r="1.6" />
+      <circle cx="12.5" cy="11.5" r="1.6" />
+      <circle cx="16" cy="8" r="1.6" />
     </svg>
   ),
+  /* pomme */
   saison: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" />
+      <path d="M12 7c-2-1.5-7-1.5-8 3s2 11 5 11c1.5 0 2-.7 3-.7s1.5.7 3 .7c3 0 6-6.5 5-11s-6-4.5-8-3Z" />
+      <path d="M12 7c0-2 1-4 3-5" />
+      <path d="M12 6c-1.5-2-3.5-2-4.5-1.5" />
     </svg>
   ),
 };
@@ -65,7 +74,17 @@ export default function CantinePage() {
           <div className={`container ${styles.heroGrid}`}>
             <div>
               <span className={`kicker ${styles.kicker}`}>{fr(cantineHero.kicker)}</span>
-              <h1 className={styles.title}>{fr(cantineHero.title)}</h1>
+              <h1 className={styles.title}>
+                {cantineHero.title.includes(cantineHero.highlight) ? (
+                  <>
+                    {fr(cantineHero.title.split(cantineHero.highlight)[0])}
+                    <mark className={styles.mark}>{cantineHero.highlight}</mark>
+                    {fr(cantineHero.title.split(cantineHero.highlight)[1])}
+                  </>
+                ) : (
+                  fr(cantineHero.title)
+                )}
+              </h1>
               <p className={styles.heroText}>{fr(cantineHero.text)}</p>
               <div className={styles.ctas}>
                 <a className={`btn ${styles.btnCoral}`} href="#menu">
@@ -76,7 +95,10 @@ export default function CantinePage() {
                 </a>
               </div>
             </div>
-            <TodayCard />
+            <div className={styles.heroSide}>
+              <Assiette className={styles.assiette} />
+              <TodayCard />
+            </div>
           </div>
 
           <div className={`container ${styles.assocs}`}>
@@ -91,6 +113,7 @@ export default function CantinePage() {
             ))}
           </div>
         </section>
+        <div className={styles.vichy} aria-hidden="true" />
 
         {/* Menu de la semaine */}
         <section id="menu" className="section">
@@ -120,6 +143,7 @@ export default function CantinePage() {
         </section>
 
         {/* Tarifs */}
+        <div className={styles.vichy} aria-hidden="true" />
         <section id="tarifs" className={styles.prices}>
           <div className={`container ${styles.pricesGrid}`}>
             <div>

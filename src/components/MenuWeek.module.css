@@ -179,3 +179,28 @@
   font-size: 0.9375rem;
   margin-top: var(--space-2xs);
 }
+
+/* pastille de couleur devant chaque plat */
+.starter::before,
+.mainCourse::before,
+.dessert::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+.starter::before {
+  background: #4f8a3c;
+}
+
+.mainCourse::before {
+  background: var(--color-accent-coral);
+}
+
+.dessert::before {
+  background: var(--color-accent-sun);
+}
